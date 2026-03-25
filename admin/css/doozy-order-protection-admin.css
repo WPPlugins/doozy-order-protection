@@ -1,0 +1,533 @@
+/**
+ * Admin-specific styles
+ *
+ * @package    Doozy_Order_Protection
+ * @subpackage Doozy_Order_Protection/admin/css
+ */
+
+/* ========================================
+   Base Components
+   ======================================== */
+
+.doozy-protection-info {
+	background: #f9f9f9;
+	padding: 20px;
+	border-radius: 4px;
+	border: 1px solid #ddd;
+	margin-top: 20px;
+}
+
+.doozy-protection-info h2 {
+	margin-top: 0;
+	color: #23282d;
+}
+
+.doozy-protection-info p {
+	margin: 10px 0;
+	line-height: 1.6;
+}
+
+.doozy-protection-info ul {
+	margin-top: 10px;
+}
+
+.doozy-protection-info ul li {
+	padding: 5px 0;
+}
+
+/* ========================================
+   Status Badges
+   ======================================== */
+
+.doozy-status-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 10px;
+	border-radius: 20px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+/* ========================================
+   Cards
+   ======================================== */
+
+.doozy-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	padding: 20px;
+	margin-bottom: 20px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.doozy-card h2 {
+	margin: 0 0 16px 0;
+	padding: 0;
+	font-size: 15px;
+	font-weight: 600;
+	color: #1d2327;
+	border-bottom: 1px solid #f0f0f1;
+	padding-bottom: 12px;
+}
+
+/* ========================================
+   Settings Page
+   ======================================== */
+
+.doozy-settings-wrap {
+	max-width: 900px;
+	margin: 20px 0;
+}
+
+.doozy-settings-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 24px;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+
+.doozy-settings-logo {
+	height: 50px;
+	width: auto;
+}
+
+.doozy-dashboard-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 20px;
+	background: linear-gradient(135deg, #2271b1 0%, #135e96 100%);
+	color: #fff;
+	text-decoration: none;
+	border-radius: 6px;
+	font-weight: 500;
+	font-size: 14px;
+	transition: all 0.2s;
+	box-shadow: 0 2px 4px rgba(34, 113, 177, 0.3);
+}
+
+.doozy-dashboard-btn:hover {
+	background: linear-gradient(135deg, #135e96 0%, #0a4b78 100%);
+	color: #fff;
+	transform: translateY(-1px);
+	box-shadow: 0 4px 8px rgba(34, 113, 177, 0.4);
+}
+
+.doozy-dashboard-btn svg {
+	width: 16px;
+	height: 16px;
+}
+
+/* Tabs */
+.doozy-tabs {
+	display: flex;
+	border-bottom: 1px solid #c3c4c7;
+	margin-bottom: 20px;
+	gap: 0;
+}
+
+.doozy-tab {
+	padding: 12px 20px;
+	background: #f6f7f7;
+	border: 1px solid #c3c4c7;
+	border-bottom: none;
+	margin-bottom: -1px;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 500;
+	color: #50575e;
+	text-decoration: none;
+	border-radius: 4px 4px 0 0;
+	margin-right: -1px;
+	transition: all 0.2s;
+}
+
+.doozy-tab:hover {
+	background: #fff;
+	color: #2271b1;
+}
+
+.doozy-tab.active {
+	background: #fff;
+	color: #1d2327;
+	border-bottom-color: #fff;
+}
+
+.doozy-tab-content {
+	display: none;
+}
+
+.doozy-tab-content.active {
+	display: block;
+}
+
+.doozy-settings-wrap .doozy-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 8px;
+	margin-bottom: 20px;
+	overflow: hidden;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+	padding: 0;
+}
+
+.doozy-card-header {
+	background: #f6f7f7;
+	padding: 12px 20px;
+	border-bottom: 1px solid #dcdcde;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	line-height: 1.4;
+}
+
+.doozy-card-header h2 {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: #1d2327;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	border-bottom: none;
+	padding-bottom: 0;
+}
+
+.doozy-card-header h2 .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	color: #2271b1;
+}
+
+.doozy-card-body {
+	padding: 20px;
+}
+
+.doozy-form-row {
+	display: grid;
+	grid-template-columns: 180px 1fr;
+	align-items: start;
+	gap: 16px;
+	padding: 14px 0;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.doozy-form-row:last-child {
+	border-bottom: none;
+}
+
+.doozy-form-label {
+	font-weight: 500;
+	color: #1d2327;
+	padding-top: 6px;
+}
+
+.doozy-form-field input[type="text"],
+.doozy-form-field select,
+.doozy-form-field textarea {
+	width: 100%;
+	max-width: 400px;
+	padding: 8px 12px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	font-size: 14px;
+	transition: border-color 0.2s, box-shadow 0.2s;
+	font-family: inherit;
+}
+
+.doozy-form-field textarea {
+	min-height: 80px;
+	resize: vertical;
+}
+
+.doozy-form-field input[type="text"]:focus,
+.doozy-form-field select:focus,
+.doozy-form-field textarea:focus {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+	outline: none;
+}
+
+.doozy-form-field input[readonly] {
+	background: #f6f7f7;
+	color: #50575e;
+	cursor: not-allowed;
+}
+
+.doozy-form-hint {
+	font-size: 12px;
+	color: #646970;
+	margin-top: 6px;
+	line-height: 1.4;
+}
+
+.doozy-toggle-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.doozy-toggle {
+	position: relative;
+	width: 44px;
+	height: 24px;
+	flex-shrink: 0;
+}
+
+.doozy-toggle input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.doozy-toggle-slider {
+	position: absolute;
+	cursor: pointer;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: #c3c4c7;
+	border-radius: 24px;
+	transition: 0.3s;
+}
+
+.doozy-toggle-slider:before {
+	position: absolute;
+	content: "";
+	height: 18px;
+	width: 18px;
+	left: 3px;
+	bottom: 3px;
+	background-color: white;
+	border-radius: 50%;
+	transition: 0.3s;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.doozy-toggle input:checked + .doozy-toggle-slider {
+	background-color: #2271b1;
+}
+
+.doozy-toggle input:checked + .doozy-toggle-slider:before {
+	transform: translateX(20px);
+}
+
+.doozy-toggle-label {
+	font-size: 14px;
+	color: #1d2327;
+}
+
+.doozy-settings-wrap .doozy-status-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	border-radius: 20px;
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.doozy-status-connected {
+	background: #d1e7dd;
+	color: #0a5830;
+}
+
+.doozy-status-error {
+	background: #f8d7da;
+	color: #842029;
+}
+
+.doozy-credentials-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.doozy-credentials-row input {
+	flex: 1;
+	max-width: 300px;
+}
+
+.doozy-btn-secondary {
+	padding: 8px 14px;
+	background: #f6f7f7;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #2271b1;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.doozy-btn-secondary:hover {
+	background: #fff;
+	border-color: #2271b1;
+}
+
+.doozy-btn-secondary:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.doozy-btn-reset {
+	padding: 8px 14px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #646970;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.doozy-btn-reset:hover {
+	background: #f6f7f7;
+	border-color: #8c8f94;
+}
+
+.doozy-pricing-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 16px;
+}
+
+.doozy-pricing-item {
+	background: #f6f7f7;
+	padding: 16px;
+	border-radius: 6px;
+	text-align: center;
+}
+
+.doozy-pricing-label {
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: #646970;
+	margin-bottom: 6px;
+}
+
+.doozy-pricing-value {
+	font-size: 20px;
+	font-weight: 700;
+	color: #1d2327;
+}
+
+.doozy-notice {
+	padding: 12px 16px;
+	border-radius: 4px;
+	margin-bottom: 16px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.doozy-notice-success {
+	background: #d1e7dd;
+	border-left: 4px solid #0a5830;
+}
+
+.doozy-notice-warning {
+	background: #fff3cd;
+	border-left: 4px solid #664d03;
+}
+
+.doozy-submit-row {
+	padding-top: 20px;
+	border-top: 1px solid #dcdcde;
+	margin-top: 10px;
+	display: flex;
+	gap: 12px;
+	align-items: center;
+}
+
+.doozy-submit-btn {
+	padding: 12px 28px;
+	background: linear-gradient(135deg, #2271b1 0%, #135e96 100%);
+	color: #fff;
+	border: none;
+	border-radius: 6px;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.2s;
+	box-shadow: 0 2px 4px rgba(34, 113, 177, 0.3);
+}
+
+.doozy-submit-btn:hover {
+	background: linear-gradient(135deg, #135e96 0%, #0a4b78 100%);
+	transform: translateY(-1px);
+	box-shadow: 0 4px 8px rgba(34, 113, 177, 0.4);
+}
+
+/* Color picker */
+.doozy-color-field {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.doozy-color-preview {
+	width: 36px;
+	height: 36px;
+	border-radius: 4px;
+	border: 1px solid #8c8f94;
+	cursor: pointer;
+}
+
+.doozy-color-input {
+	width: 100px !important;
+}
+
+.wp-picker-container {
+	display: flex;
+	align-items: center;
+}
+
+.wp-picker-container .wp-color-result {
+	margin: 0 !important;
+}
+
+/* Widget Preview */
+.doozy-preview-wrapper {
+	background: #f0f0f1;
+	padding: 24px;
+	border-radius: 8px;
+	margin-top: 20px;
+}
+
+.doozy-preview-title {
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: #646970;
+	margin-bottom: 16px;
+}
+
+.doozy-widget-preview {
+	max-width: 500px;
+}
+
+@media (max-width: 782px) {
+	.doozy-form-row {
+		grid-template-columns: 1fr;
+		gap: 8px;
+	}
+	.doozy-pricing-grid {
+		grid-template-columns: 1fr;
+	}
+	.doozy-tabs {
+		flex-wrap: wrap;
+	}
+}

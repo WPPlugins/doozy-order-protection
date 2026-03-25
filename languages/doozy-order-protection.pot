@@ -1,0 +1,698 @@
+# Copyright (C) 2026 Doozy
+# This file is distributed under the GPL-2.0+.
+msgid ""
+msgstr ""
+"Project-Id-Version: Doozy Order Protection 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plugin\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-02-19T22:57:45+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: doozy-order-protection\n"
+
+#. Plugin Name of the plugin
+#: doozy-order-protection.php
+#: admin/class-doozy-order-protection-admin.php:262
+#: admin/class-doozy-order-protection-admin.php:263
+#: admin/class-doozy-order-protection-admin.php:701
+#: includes/class-doozy-order-protection-woocommerce.php:77
+#: includes/class-doozy-order-protection-woocommerce.php:313
+msgid "Doozy Order Protection"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: doozy-order-protection.php
+msgid "https://doozyorderprotection.com"
+msgstr ""
+
+#. Description of the plugin
+#: doozy-order-protection.php
+msgid "Add order protection to your WooCommerce store with a simple checkbox at cart and checkout."
+msgstr ""
+
+#. Author of the plugin
+#: doozy-order-protection.php
+msgid "Doozy"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:99
+msgid "Are you sure you want to regenerate the API key? The old key will stop working immediately."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:100
+msgid "Are you sure you want to regenerate the webhook secret? You will need to update any integrations using the old secret."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:101
+msgid "Reset all appearance settings to defaults?"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:102
+msgid "Regenerating..."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:103
+msgid "Create New Key"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:104
+msgid "Create New Secret"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:105
+msgid "Failed to regenerate API key. Please try again."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:106
+msgid "Failed to regenerate webhook secret. Please try again."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:107
+msgid "This will recreate WooCommerce API credentials and sync them with the Doozy service. The old credentials will be invalidated. Continue?"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:108
+msgid "Repairing..."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:109
+msgid "Failed to repair connection. Please try again."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:110
+#: admin/class-doozy-order-protection-admin.php:592
+msgid "Repair Connection"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:111
+msgid "Error: "
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:135
+#: admin/class-doozy-order-protection-admin.php:160
+#: admin/class-doozy-order-protection-admin.php:188
+msgid "Permission denied."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:148
+msgid "API key regenerated successfully."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:173
+msgid "Webhook secret regenerated successfully."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:194
+msgid "Store is not registered."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:205
+msgid "Connection repaired. WooCommerce credentials have been synced."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:209
+msgid "Repair failed. The backend service may be temporarily unavailable — please try again."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:274
+msgid "Welcome to Doozy"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:275
+msgid "Onboarding"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:287
+#: admin/class-doozy-order-protection-admin.php:304
+#: admin/class-doozy-order-protection-admin.php:321
+msgid "You do not have sufficient permissions."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:341
+msgid "An unexpected error occurred. Please try again."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:376
+msgid "Connected"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:378
+msgid "Users service unavailable"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:380
+msgid "Stores service unavailable"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:383
+msgid "Services not responding"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:392
+msgid "Before Cart Totals (default)"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:393
+#: admin/class-doozy-order-protection-admin.php:408
+msgid "Before Shipping"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:394
+#: admin/class-doozy-order-protection-admin.php:409
+msgid "After Shipping"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:395
+#: admin/class-doozy-order-protection-admin.php:410
+msgid "Before Order Total"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:396
+msgid "Before Checkout Button"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:405
+msgid "Before Order Review (default)"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:406
+msgid "Before Cart Contents"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:407
+msgid "After Cart Contents"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:411
+msgid "Before Place Order Button"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:488
+msgid "Merchant Dashboard"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:495
+msgid "Settings saved successfully."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:502
+msgid "Welcome! Your store is now set up with Doozy Order Protection."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:509
+msgid "Welcome back! Your store has been reconnected."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:516
+msgid "Your store is not registered yet. Please wait for automatic registration."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:522
+msgid "Connection"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:523
+msgid "Protection"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:524
+msgid "Placement"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:525
+msgid "Appearance"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:537
+msgid "Status"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:553
+msgid "API Key"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:558
+#: admin/class-doozy-order-protection-admin.php:569
+#: admin/class-doozy-order-protection-admin.php:581
+msgid "Regenerate"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:564
+msgid "Webhook Secret"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:575
+msgid "WooCommerce Key"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:587
+msgid "WooCommerce credentials are not configured. Click Repair to sync them with the Doozy service."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:599
+msgid "Pricing"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:601
+msgid "Managed in the Merchant Dashboard."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:604
+msgid "Rate"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:608
+msgid "Minimum"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:612
+msgid "Maximum"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:627
+msgid "Enable Protection"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:634
+msgid "Show protection option on cart and checkout"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:639
+msgid "Default State"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:646
+msgid "Protection enabled by default"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:658
+msgid "Choose where the protection widget appears on classic (non-block) themes. Block themes use automatic placement."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:660
+msgid "Cart Page"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:670
+msgid "Checkout Page"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:687
+msgid "Reset to Defaults"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:692
+msgid "Preview"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:705
+#: includes/class-doozy-order-protection-woocommerce.php:314
+#: public/class-doozy-order-protection-public.php:104
+msgid "Protect your order against loss, theft, or damage during shipping."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:722
+msgid "Background Color"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:728
+msgid "Text Color"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:734
+msgid "Price Color"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:737
+msgid "Color of the price text (e.g., +$2.99)."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:741
+msgid "Checkbox Color"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:751
+msgid "Save Changes"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:792
+msgid "Doozy Protection Profile"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:796
+msgid "Profile saved successfully."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:802
+msgid "Please complete your profile to activate your store."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:806
+msgid "Your profile is complete and your store is active!"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:815
+msgid "Email"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:818
+msgid "Email is set from your WordPress admin email."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:822
+#: admin/class-doozy-order-protection-admin.php:1155
+msgid "First Name"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:828
+#: admin/class-doozy-order-protection-admin.php:1159
+msgid "Last Name"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:834
+msgid "Phone"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:840
+msgid "Address"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:846
+#: admin/class-doozy-order-protection-admin.php:1107
+msgid "City"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:852
+#: admin/class-doozy-order-protection-admin.php:1111
+msgid "State / Province"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:858
+#: admin/class-doozy-order-protection-admin.php:1131
+msgid "Country"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:864
+msgid "Postcode"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:872
+#: admin/class-doozy-order-protection-admin.php:877
+#: admin/class-doozy-order-protection-admin.php:1039
+#: admin/class-doozy-order-protection-admin.php:1189
+msgid "Password"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:873
+msgid "This password will be used to login to the Doozy Merchant Portal (coming soon)."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:877
+msgid "New Password"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:882
+msgid "Leave blank to keep current password."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:884
+msgid "Minimum 8 characters."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:890
+#: admin/class-doozy-order-protection-admin.php:1203
+msgid "Confirm Password"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:897
+msgid "Save Profile"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1024
+msgid "Welcome"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1029
+msgid "Billing"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1034
+msgid "Profile"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1057
+msgid "Welcome to Doozy!"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1058
+msgid "Let's get your store set up with order protection in just a few steps."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1061
+msgid "We've pre-filled some information from your WordPress settings. You can review and update your details in the next steps."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1065
+msgid "Store Name"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1067
+msgid "From your WordPress settings"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1071
+msgid "Store Email Address"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1073
+msgid "From your WordPress admin email"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1079
+msgid "Get Started"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1086
+msgid "Billing Information"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1087
+msgid "This information will be used for invoicing."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1091
+msgid "Billing Email"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1095
+#: admin/class-doozy-order-protection-admin.php:1171
+msgid "Phone Number"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1101
+msgid "Street Address"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1114
+msgid "Select a state"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1127
+msgid "Postal Code"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1142
+#: admin/class-doozy-order-protection-admin.php:1177
+#: admin/class-doozy-order-protection-admin.php:1210
+msgid "Back"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1143
+#: admin/class-doozy-order-protection-admin.php:1178
+msgid "Continue"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1150
+msgid "Your Profile"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1151
+msgid "Create your account to access the Doozy Merchant Dashboard."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1165
+msgid "Email Address"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1167
+msgid "This will be your login email for the Merchant Dashboard"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1185
+msgid "Create Your Password"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1186
+msgid "This password will be used to access the Doozy Merchant Portal."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1192
+msgid "Password must contain:"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1194
+msgid "At least 8 characters"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1195
+msgid "One uppercase letter"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1196
+msgid "One number"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1197
+msgid "One special character (!@#$%^&*)"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1205
+msgid "Passwords do not match"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1211
+msgid "Complete Setup"
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1234
+#: admin/class-doozy-order-protection-admin.php:1393
+msgid "Passwords do not match."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1239
+msgid "Password must be at least 8 characters."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1242
+msgid "Password must contain at least one uppercase letter."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1245
+msgid "Password must contain at least one number."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1248
+msgid "Password must contain at least one special character."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1288
+msgid "Could not connect to the Doozy service. Please try again in a moment."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1293
+msgid "Store registration did not complete. Please try again."
+msgstr ""
+
+#: admin/class-doozy-order-protection-admin.php:1302
+msgid "Could not sync credentials with the Doozy service. Please try again."
+msgstr ""
+
+#: doozy-order-protection.php:85
+#: doozy-order-protection.php:97
+msgid "Doozy Order Protection requires WooCommerce to be installed and active."
+msgstr ""
+
+#: doozy-order-protection.php:98
+msgid "Plugin Activation Error"
+msgstr ""
+
+#: doozy-order-protection.php:336
+msgid "Doozy Order Protection: Store registered successfully! Please complete your profile."
+msgstr ""
+
+#: doozy-order-protection.php:515
+msgid "API key required."
+msgstr ""
+
+#: doozy-order-protection.php:523
+msgid "Invalid API key."
+msgstr ""
+
+#: doozy-order-protection.php:541
+msgid "WooCommerce is not active."
+msgstr ""
+
+#: includes/class-doozy-order-protection-woocommerce.php:129
+#: includes/class-doozy-order-protection-woocommerce.php:159
+msgid "Protection is temporarily unavailable."
+msgstr ""
+
+#: includes/class-doozy-order-protection-woocommerce.php:315
+msgid "Protection is not available for this order."
+msgstr ""
+
+#: includes/class-doozy-order-protection-woocommerce.php:439
+msgid "What's Covered"
+msgstr ""
+
+#: includes/class-doozy-order-protection-woocommerce.php:440
+msgid "Protection against loss, theft, and damage during shipping."
+msgstr ""
+
+#: includes/class-doozy-order-protection-woocommerce.php:451
+msgid "Fast Resolution"
+msgstr ""
+
+#: includes/class-doozy-order-protection-woocommerce.php:452
+msgid "File a claim easily and get a quick refund or replacement."
+msgstr ""
+
+#: includes/class-doozy-order-protection-woocommerce.php:463
+msgid "Peace of Mind"
+msgstr ""
+
+#: includes/class-doozy-order-protection-woocommerce.php:464
+msgid "Shop with confidence knowing your order is protected."
+msgstr ""
+
+#: includes/class-doozy-order-protection-woocommerce.php:469
+msgid "Learn more at"
+msgstr ""
+
+#: includes/class-doozy-order-protection-woocommerce.php:474
+msgid "Got it"
+msgstr ""
+
+#: includes/class-doozy-order-protection-woocommerce.php:558
+#: includes/class-doozy-order-protection-woocommerce.php:587
+msgid "Invalid security token."
+msgstr ""
+
+#: includes/class-doozy-order-protection-woocommerce.php:575
+msgid "Protection status updated."
+msgstr ""
+
+#: includes/class-doozy-order-protection-woocommerce.php:822
+msgid "Order Protection"
+msgstr ""
+
+#: includes/class-doozy-order-protection-woocommerce.php:824
+msgid "Status:"
+msgstr ""
+
+#: includes/class-doozy-order-protection-woocommerce.php:825
+msgid "Protected"
+msgstr ""
+
+#: includes/class-doozy-order-protection-woocommerce.php:827
+msgid "Fee:"
+msgstr ""
+
+#: public/class-doozy-order-protection-public.php:105
+msgid "Protection is unavailable for this order."
+msgstr ""

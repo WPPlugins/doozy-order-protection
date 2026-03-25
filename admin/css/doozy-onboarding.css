@@ -1,0 +1,461 @@
+/**
+ * Doozy Onboarding Wizard Styles
+ *
+ * @package    Doozy_Order_Protection
+ * @subpackage Doozy_Order_Protection/admin/css
+ */
+
+/* ========================================
+   Container - Centered within WP Admin
+   ======================================== */
+
+.doozy-onboarding-wrapper {
+	max-width: 680px;
+	margin: 40px auto;
+	padding: 0 20px;
+}
+
+.doozy-onboarding-card {
+	background: #ffffff;
+	border-radius: 8px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+	overflow: hidden;
+}
+
+/* ========================================
+   Header with Logo
+   ======================================== */
+
+.doozy-onboarding-header {
+	padding: 24px 32px;
+	border-bottom: 1px solid #e2e4e7;
+	background: #f9fafb;
+	text-align: center;
+}
+
+.doozy-logo-img {
+	max-width: 180px;
+	height: auto;
+}
+
+/* ========================================
+   Progress Indicator
+   ======================================== */
+
+.doozy-progress {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px 32px;
+	background: #ffffff;
+	border-bottom: 1px solid #e2e4e7;
+}
+
+.doozy-progress-step {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+}
+
+.doozy-step-number {
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: #e2e4e7;
+	color: #646970;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 600;
+	font-size: 14px;
+	transition: all 0.3s ease;
+	border: 2px solid transparent;
+}
+
+.doozy-progress-step.active .doozy-step-number {
+	background: #2271b1;
+	color: #ffffff;
+	border-color: #2271b1;
+}
+
+.doozy-progress-step.completed .doozy-step-number {
+	background: #00a32a;
+	color: #ffffff;
+	border-color: #00a32a;
+}
+
+.doozy-step-label {
+	font-size: 12px;
+	color: #646970;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.doozy-progress-step.active .doozy-step-label {
+	color: #2271b1;
+	font-weight: 600;
+}
+
+.doozy-progress-step.completed .doozy-step-label {
+	color: #00a32a;
+}
+
+.doozy-progress-line {
+	width: 60px;
+	height: 2px;
+	background: #e2e4e7;
+	margin: 0 12px;
+	margin-bottom: 24px;
+}
+
+.doozy-progress-step.completed + .doozy-progress-line {
+	background: #00a32a;
+}
+
+/* ========================================
+   Step Content
+   ======================================== */
+
+.doozy-step {
+	padding: 32px;
+}
+
+.doozy-step-content h1 {
+	font-size: 24px;
+	font-weight: 600;
+	color: #1d2327;
+	margin: 0 0 8px 0;
+	text-align: center;
+}
+
+.doozy-step-subtitle {
+	font-size: 14px;
+	color: #646970;
+	margin: 0 0 28px 0;
+	line-height: 1.6;
+	text-align: center;
+}
+
+/* ========================================
+   Form Elements
+   ======================================== */
+
+.doozy-form-group {
+	margin-bottom: 20px;
+}
+
+.doozy-form-group label {
+	display: block;
+	font-size: 13px;
+	font-weight: 600;
+	color: #1d2327;
+	margin-bottom: 6px;
+}
+
+.doozy-form-group label .required {
+	color: #d63638;
+}
+
+.doozy-form-group input,
+.doozy-form-group select {
+	width: 100%;
+	padding: 10px 12px;
+	font-size: 14px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #ffffff;
+	color: #1d2327;
+	transition: all 0.15s ease;
+	box-sizing: border-box;
+}
+
+.doozy-form-group input:focus,
+.doozy-form-group select:focus {
+	outline: none;
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.doozy-form-group input.error {
+	border-color: #d63638;
+	background: #fcf0f1;
+}
+
+.doozy-form-group input.doozy-input-disabled {
+	background: #f0f0f1;
+	color: #646970;
+	cursor: not-allowed;
+	border-color: #c3c4c7;
+}
+
+.doozy-form-group select {
+	cursor: pointer;
+	appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23646970' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6,9 12,15 18,9'%3E%3C/polyline%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 10px center;
+	background-size: 18px;
+	padding-right: 40px;
+}
+
+.doozy-field-hint {
+	font-size: 12px;
+	color: #646970;
+	margin: 4px 0 0 0;
+	font-style: italic;
+}
+
+.doozy-field-error {
+	font-size: 12px;
+	color: #d63638;
+	margin: 4px 0 0 0;
+}
+
+.doozy-form-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+}
+
+.doozy-form-group-small {
+	max-width: 180px;
+}
+
+.doozy-form-group-half {
+	width: calc(50% - 8px);
+}
+
+/* ========================================
+   Password Requirements
+   ======================================== */
+
+.doozy-password-requirements {
+	background: #f6f7f7;
+	border: 1px solid #e2e4e7;
+	border-radius: 4px;
+	padding: 14px 16px;
+	margin-top: 12px;
+}
+
+.doozy-req-title {
+	font-size: 12px;
+	font-weight: 600;
+	color: #1d2327;
+	margin: 0 0 8px 0;
+}
+
+.doozy-password-requirements ul {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.doozy-password-requirements li {
+	font-size: 12px;
+	padding: 3px 0;
+	padding-left: 20px;
+	position: relative;
+	color: #646970;
+}
+
+.doozy-password-requirements li::before {
+	content: '○';
+	position: absolute;
+	left: 0;
+	font-size: 10px;
+}
+
+.doozy-password-requirements li.valid {
+	color: #00a32a;
+}
+
+.doozy-password-requirements li.valid::before {
+	content: '✓';
+	color: #00a32a;
+	font-weight: bold;
+}
+
+.doozy-password-requirements li.invalid {
+	color: #646970;
+}
+
+/* ========================================
+   Actions / Buttons
+   ======================================== */
+
+.doozy-step-actions {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 28px;
+	padding-top: 20px;
+	border-top: 1px solid #e2e4e7;
+}
+
+.doozy-btn {
+	padding: 10px 20px;
+	font-size: 13px;
+	font-weight: 600;
+	border-radius: 4px;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	border: 1px solid transparent;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	text-decoration: none;
+}
+
+.doozy-btn-primary {
+	background: #2271b1;
+	color: #ffffff;
+	border-color: #2271b1;
+}
+
+.doozy-btn-primary:hover {
+	background: #135e96;
+	border-color: #135e96;
+}
+
+.doozy-btn-primary:focus {
+	box-shadow: 0 0 0 1px #ffffff, 0 0 0 3px #2271b1;
+	outline: none;
+}
+
+.doozy-btn-secondary {
+	background: #f6f7f7;
+	color: #1d2327;
+	border-color: #c3c4c7;
+}
+
+.doozy-btn-secondary:hover {
+	background: #f0f0f1;
+	border-color: #8c8f94;
+}
+
+/* ========================================
+   Error Messages
+   ======================================== */
+
+.doozy-error-message {
+	background: #fcf0f1;
+	border: 1px solid #d63638;
+	border-left-width: 4px;
+	color: #d63638;
+	padding: 12px 16px;
+	margin: 0 32px 16px 32px;
+	font-size: 13px;
+}
+
+/* ========================================
+   Welcome Info Box
+   ======================================== */
+
+.doozy-info-box {
+	background: #f0f6fc;
+	border: 1px solid #c5d9ed;
+	border-left: 4px solid #2271b1;
+	padding: 12px 16px;
+	margin-bottom: 20px;
+	border-radius: 0 4px 4px 0;
+}
+
+.doozy-info-box p {
+	margin: 0;
+	font-size: 13px;
+	color: #1d2327;
+}
+
+.doozy-info-box strong {
+	color: #135e96;
+}
+
+/* ========================================
+   Consent / Disclosure Notice
+   ======================================== */
+
+.doozy-consent-notice {
+	background: #f6f7f7;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+	padding: 16px 20px;
+	margin-top: 24px;
+	font-size: 13px;
+	line-height: 1.6;
+	color: #1d2327;
+}
+
+.doozy-consent-notice .doozy-consent-title {
+	font-weight: 600;
+	margin: 0 0 8px 0;
+	font-size: 13px;
+	color: #1d2327;
+}
+
+.doozy-consent-notice p {
+	margin: 0 0 10px 0;
+}
+
+.doozy-consent-notice p:last-child {
+	margin-bottom: 0;
+}
+
+.doozy-consent-notice ul {
+	margin: 8px 0;
+	padding-left: 18px;
+}
+
+.doozy-consent-notice ul li {
+	margin-bottom: 4px;
+	list-style-type: disc;
+}
+
+.doozy-consent-notice a {
+	color: #2271b1;
+	text-decoration: underline;
+}
+
+.doozy-consent-notice a:hover {
+	color: #135e96;
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+
+@media (max-width: 782px) {
+	.doozy-onboarding-wrapper {
+		margin: 20px auto;
+	}
+
+	.doozy-step {
+		padding: 24px;
+	}
+
+	.doozy-step-content h1 {
+		font-size: 20px;
+	}
+
+	.doozy-form-row {
+		grid-template-columns: 1fr;
+	}
+
+	.doozy-progress {
+		padding: 16px;
+	}
+
+	.doozy-step-label {
+		display: none;
+	}
+
+	.doozy-progress-line {
+		margin-bottom: 0;
+		width: 40px;
+	}
+
+	.doozy-btn {
+		padding: 8px 16px;
+		font-size: 12px;
+	}
+}
