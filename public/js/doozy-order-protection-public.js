@@ -35,11 +35,11 @@
 	 * Format currency using WooCommerce settings
 	 */
 	function formatPrice( amount ) {
-		// Use WooCommerce's currency format if available
-		if ( typeof wc_cart_fragments_params !== 'undefined' || typeof woocommerce_params !== 'undefined' ) {
-			return '$' + parseFloat( amount ).toFixed( 2 );
-		}
-		return '$' + parseFloat( amount ).toFixed( 2 );
+		var c = doozyProtection.currency;
+		var parts = parseFloat( amount ).toFixed( c.decimals ).split( '.' );
+		parts[0] = parts[0].replace( /\B(?=(\d{3})+(?!\d))/g, c.thousandSeparator );
+		var number = parts.join( c.decimalSeparator );
+		return c.format.replace( '%1$s', c.symbol ).replace( '%2$s', number );
 	}
 
 	/**
@@ -207,6 +207,11 @@
 					},
 					success: function( response ) {
 						if ( response.success && response.data ) {
+							if ( response.data.enabled === false ) {
+								$( '.doozy-order-protection-wrapper' ).hide();
+								return;
+							}
+							$( '.doozy-order-protection-wrapper' ).show();
 							var isAvailable = response.data.available !== false;
 							var cost = response.data.cost || 0;
 							

@@ -531,3 +531,111 @@
 		flex-wrap: wrap;
 	}
 }
+
+/* Support tab */
+.doozy-support h2 { margin-top: 0; }
+.doozy-support h3 { margin: 28px 0 10px; font-size: 15px; }
+.doozy-support-contact {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 24px;
+	flex-wrap: wrap;
+	margin-top: 24px;
+	padding: 20px 24px;
+	border: 1px solid #f0dca4;
+	border-radius: 8px;
+	background: #fdf6e3;
+}
+.doozy-support-label { display: block; font-size: 13px; color: #55524a; }
+.doozy-support-email { font-size: 20px; font-weight: 700; color: #15171c; }
+.doozy-support-list { margin: 0; padding-left: 20px; list-style: disc; }
+.doozy-support-list li { margin-bottom: 6px; }
+.doozy-support-details {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 6px 20px;
+	max-width: 460px;
+	margin: 0;
+	padding: 14px 18px;
+	border-radius: 8px;
+	background: #f6f7f7;
+}
+.doozy-support-details dt { color: #55524a; }
+.doozy-support-details dd { margin: 0; font-weight: 600; }
+
+/* ========================================
+   Brand restyle (yellow #f2c14e, ink #15171c)
+   ======================================== */
+
+.doozy-dashboard-btn {
+	background: #fff;
+	color: #15171c;
+	border: 1px solid #15171c;
+	box-shadow: none;
+}
+.doozy-dashboard-btn:hover {
+	background: #15171c;
+	color: #fff;
+	transform: none;
+	box-shadow: none;
+}
+
+.doozy-tabs { border-bottom: 1px solid #e3e1da; gap: 24px; }
+.doozy-tab {
+	background: none;
+	border: 0;
+	border-bottom: 3px solid transparent;
+	border-radius: 0;
+	margin: 0 0 -1px;
+	padding: 12px 2px;
+	color: #55524a;
+}
+.doozy-tab:hover { background: none; color: #15171c; }
+.doozy-tab.active { background: none; color: #15171c; border-bottom-color: #f2c14e; font-weight: 600; }
+.doozy-tab:focus { box-shadow: 0 0 0 2px #f2c14e; outline: none; }
+
+.doozy-settings-wrap .doozy-card { border-color: #e3e1da; border-radius: 10px; }
+
+.doozy-submit-btn {
+	background: #f2c14e;
+	color: #15171c;
+	box-shadow: none;
+}
+.doozy-submit-btn:hover { background: #e6b13a; transform: none; box-shadow: none; }
+.doozy-submit-btn:focus { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #15171c; outline: none; }
+
+.doozy-btn-secondary { border-color: #15171c; color: #15171c; background: #fff; border-radius: 6px; }
+.doozy-btn-secondary:hover { background: #15171c; border-color: #15171c; color: #fff; }
+
+.doozy-toggle input:checked + .doozy-toggle-slider { background-color: #15171c; }
+.doozy-toggle input:checked + .doozy-toggle-slider:before { background-color: #f2c14e; }
+.doozy-toggle input:focus-visible + .doozy-toggle-slider { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #15171c; }
+
+/* Status card */
+.doozy-status-card {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 18px 20px;
+	margin-bottom: 8px;
+	border: 1px solid #e3e1da;
+	border-radius: 10px;
+	background: #fffaf0;
+}
+.doozy-status-card.is-error { background: #fcf0f1; border-color: #e9b4b9; }
+.doozy-status-card .doozy-status-badge { background: none; padding: 0; font-size: 15px; font-weight: 600; color: #15171c; }
+.doozy-status-card .doozy-status-badge .dashicons { color: #2e7d32; margin-right: 6px; }
+.doozy-status-card.is-error .doozy-status-badge .dashicons { color: #b32d2e; }
+
+/* Credential rows: read-only value looks like text, not a form field */
+.doozy-credentials-row input[readonly] {
+	background: #f7f6f2;
+	border-color: #e3e1da;
+	color: #55524a;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.doozy-pricing-item { background: #fffaf0; border: 1px solid #e3e1da; border-radius: 8px; }
+.doozy-pricing-value { color: #15171c; }

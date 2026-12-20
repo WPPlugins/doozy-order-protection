@@ -372,55 +372,6 @@
 }
 
 /* ========================================
-   Consent / Disclosure Notice
-   ======================================== */
-
-.doozy-consent-notice {
-	background: #f6f7f7;
-	border: 1px solid #c3c4c7;
-	border-radius: 6px;
-	padding: 16px 20px;
-	margin-top: 24px;
-	font-size: 13px;
-	line-height: 1.6;
-	color: #1d2327;
-}
-
-.doozy-consent-notice .doozy-consent-title {
-	font-weight: 600;
-	margin: 0 0 8px 0;
-	font-size: 13px;
-	color: #1d2327;
-}
-
-.doozy-consent-notice p {
-	margin: 0 0 10px 0;
-}
-
-.doozy-consent-notice p:last-child {
-	margin-bottom: 0;
-}
-
-.doozy-consent-notice ul {
-	margin: 8px 0;
-	padding-left: 18px;
-}
-
-.doozy-consent-notice ul li {
-	margin-bottom: 4px;
-	list-style-type: disc;
-}
-
-.doozy-consent-notice a {
-	color: #2271b1;
-	text-decoration: underline;
-}
-
-.doozy-consent-notice a:hover {
-	color: #135e96;
-}
-
-/* ========================================
    Responsive
    ======================================== */
 
@@ -459,3 +410,64 @@
 		font-size: 12px;
 	}
 }
+
+.doozy-consent-check {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	margin-top: 20px;
+	font-size: 14px;
+}
+
+.doozy-consent-check input {
+	margin-top: 3px;
+	flex: none;
+}
+
+.doozy-consent-check a {
+	color: #15171c;
+	font-weight: 600;
+}
+
+.doozy-connected-pill {
+	display: inline-block;
+	margin: 0 0 8px;
+	padding: 4px 12px;
+	border-radius: 999px;
+	background: #e6f4ea;
+	color: #14602b;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.doozy-password-wrap {
+	position: relative;
+}
+
+.doozy-password-wrap input {
+	padding-right: 72px;
+}
+
+.doozy-password-toggle {
+	position: absolute;
+	right: 4px;
+	top: 50%;
+	transform: translateY(-50%);
+	border: 0;
+	background: transparent;
+	color: #15171c;
+	font-weight: 600;
+	cursor: pointer;
+	padding: 6px 10px;
+}
+
+.doozy-connecting {
+	margin: 16px 0 0;
+	color: #55524a;
+	font-size: 13px;
+}
+
+/* Brand yellow */
+.doozy-btn-primary { background: #f2c14e; color: #15171c; border-color: #f2c14e; }
+.doozy-btn-primary:hover { background: #e6b13a; border-color: #e6b13a; color: #15171c; }
+.doozy-btn-primary:focus { box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #15171c; }

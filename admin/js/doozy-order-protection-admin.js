@@ -127,6 +127,9 @@
 			// Get active tab from URL parameter (for after save)
 			var urlParams = new URLSearchParams(window.location.search);
 			var activeTab = urlParams.get('tab') || 'connection';
+			if (activeTab === 'placement' || activeTab === 'appearance') {
+				activeTab = 'widget'; // merged tabs
+			}
 
 			// Set initial active tab
 			$('.doozy-tab').removeClass('active');
@@ -134,8 +137,14 @@
 			$('.doozy-tab-content').removeClass('active');
 			$('.doozy-tab-content[data-tab="' + activeTab + '"]').addClass('active');
 			$('#active_tab').val(activeTab);
+			$('.doozy-submit-row').toggle(activeTab !== 'support'); // nothing to save on Support
 
 			// Tab switching
+			$(document).on('click', '.doozy-tab-link', function(e) {
+				e.preventDefault();
+				$('.doozy-tab[data-tab="' + $(this).data('tab') + '"]').trigger('click');
+			});
+
 			$('.doozy-tab').on('click', function(e) {
 				e.preventDefault();
 				var tab = $(this).data('tab');
@@ -144,6 +153,7 @@
 				$('.doozy-tab-content').removeClass('active');
 				$('.doozy-tab-content[data-tab="' + tab + '"]').addClass('active');
 				$('#active_tab').val(tab);
+				$('.doozy-submit-row').toggle(tab !== 'support');
 			});
 		}
 

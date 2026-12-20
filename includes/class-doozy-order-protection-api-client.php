@@ -72,8 +72,8 @@ class Doozy_Order_Protection_API_Client {
 	 * @param array  $data     Request data.
 	 * @return array|WP_Error Response data or error.
 	 */
-	public static function stores_request( $endpoint, $method = 'GET', $data = array() ) {
-		return self::request( self::get_stores_api_url(), $endpoint, $method, $data );
+	public static function stores_request( $endpoint, $method = 'GET', $data = array(), $fast = false ) {
+		return self::request( self::get_stores_api_url(), $endpoint, $method, $data, $fast );
 	}
 
 	/**
@@ -97,14 +97,15 @@ class Doozy_Order_Protection_API_Client {
 	 * @param array  $data     Request data.
 	 * @return array|WP_Error Response data or error.
 	 */
-	private static function request( $base_url, $endpoint, $method = 'GET', $data = array() ) {
+	private static function request( $base_url, $endpoint, $method = 'GET', $data = array(), $fast = false ) {
 		$api_key  = self::get_api_key();
 		$store_id = self::get_store_id();
 		$url      = trailingslashit( $base_url ) . ltrim( $endpoint, '/' );
 
 		$args = array(
 			'method'  => $method,
-			'timeout' => 15,
+			// Shopper-facing calls ($fast) must never hold a checkout page for long.
+			'timeout' => $fast ? 4 : 15,
 			'headers' => array(
 				'Content-Type' => 'application/json',
 			),
@@ -126,18 +127,20 @@ class Doozy_Order_Protection_API_Client {
 			$url = add_query_arg( $data, $url );
 		}
 
-		$max_attempts = 3;
+		$max_attempts = $fast ? 1 : 3;
+		// Stop retrying once this much time has gone, so a request never outlives the PHP time limit.
+		$deadline     = self::deadline( $fast ? 5 : 40 );
 		$last_error   = null;
+		$failed       = false;
 
 		for ( $attempt = 1; $attempt <= $max_attempts; $attempt++ ) {
+			$args['timeout'] = max( 2, min( $args['timeout'], (int) floor( $deadline - microtime( true ) ) ) );
 			$response    = wp_remote_request( $url, $args );
 			$is_wp_error = is_wp_error( $response );
 			$status_code = $is_wp_error ? 0 : (int) wp_remote_retrieve_response_code( $response );
+			$failed      = $is_wp_error || $status_code >= 500;
 
-			// Transient errors: network failures, timeouts, 5xx server errors.
-			$is_transient = $is_wp_error || $status_code >= 500;
-
-			if ( ! $is_transient ) {
+			if ( ! $failed ) {
 				break;
 			}
 
@@ -152,19 +155,21 @@ class Doozy_Order_Protection_API_Client {
 				);
 			}
 
+			if ( ! self::is_retryable( $method, $is_wp_error ? $response : null, $status_code ) ) {
+				break;
+			}
+
 			if ( $attempt < $max_attempts ) {
-				sleep( 2 );
+				if ( $deadline - microtime( true ) < 6 ) {
+					break;
+				}
+				self::backoff( $attempt );
 			}
 		}
 
-		// All attempts exhausted with transient errors.
-		if ( $is_transient ) {
-			doozy_log( 'Request failed after ' . $max_attempts . ' attempts: ' . $method . ' ' . $endpoint );
+		if ( $failed ) {
+			doozy_log( 'Request failed: ' . $method . ' ' . $endpoint );
 			return $last_error;
-		}
-
-		if ( $is_wp_error ) {
-			return $response;
 		}
 
 		$body        = wp_remote_retrieve_body( $response );
@@ -179,6 +184,121 @@ class Doozy_Order_Protection_API_Client {
 		}
 
 		return $parsed_data;
+	}
+
+	/**
+	 * Latest moment a retry may still start: at most $seconds from now, and never past the
+	 * PHP time limit (measured from the start of the page request, minus a safety margin).
+	 *
+	 * @param int $seconds Wanted budget in seconds.
+	 * @return float
+	 */
+	private static function deadline( $seconds ) {
+		$deadline = microtime( true ) + $seconds;
+		$limit    = (int) ini_get( 'max_execution_time' );
+		if ( $limit > 0 && ! empty( $_SERVER['REQUEST_TIME_FLOAT'] ) ) {
+			$deadline = min( $deadline, (float) $_SERVER['REQUEST_TIME_FLOAT'] + $limit - 8 ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		}
+		return $deadline;
+	}
+
+	/**
+	 * Whether a failed request is safe to send again.
+	 *
+	 * Reads are always safe. A write is repeated only when the service certainly did not
+	 * process it: the connection never opened, or the gateway answered 502/503 because no
+	 * replica was ready. A write that timed out or got a 500/504 may have been processed,
+	 * so it is not repeated (that could send a second verification email, for example).
+	 *
+	 * @param string        $method      HTTP method.
+	 * @param WP_Error|null $error       Transport error, if any.
+	 * @param int           $status_code HTTP status, 0 on transport error.
+	 * @return bool
+	 */
+	private static function is_retryable( $method, $error, $status_code ) {
+		if ( 'GET' === $method ) {
+			return true;
+		}
+		if ( $error ) {
+			return (bool) preg_match( '/cURL error (6|7)\b|Could not resolve host|Failed to connect|Connection refused/i', $error->get_error_message() );
+		}
+		return in_array( $status_code, array( 502, 503 ), true );
+	}
+
+	/**
+	 * Wait before the next attempt: 1s, 2s, 4s... plus up to 0.5s of jitter.
+	 *
+	 * @param int $attempt The attempt that just failed (1-based).
+	 */
+	private static function backoff( $attempt ) {
+		$seconds = min( 8, pow( 2, $attempt - 1 ) ) + wp_rand( 0, 500 ) / 1000;
+		usleep( (int) ( $seconds * 1000000 ) );
+	}
+
+	/**
+	 * Service base URLs used during setup.
+	 *
+	 * @return string[]
+	 */
+	private static function get_setup_service_urls() {
+		return array( self::get_stores_api_url(), self::get_users_api_url() );
+	}
+
+	/**
+	 * Ask the services to start, without waiting for an answer. Idle containers can take
+	 * a while to start, so this runs as soon as the merchant agrees to connect.
+	 */
+	public static function warm_up() {
+		foreach ( self::get_setup_service_urls() as $base_url ) {
+			wp_remote_get(
+				trailingslashit( $base_url ) . 'health',
+				array(
+					'timeout'  => 1,
+					'blocking' => false,
+				)
+			);
+		}
+	}
+
+	/**
+	 * Wait until the services answer their health check, so the setup calls that change
+	 * data reach a running service and need no risky retries.
+	 *
+	 * Polls with a growing delay and stays inside the PHP time limit.
+	 *
+	 * @param int $budget Seconds to wait at most.
+	 * @return bool True when every service answered.
+	 */
+	public static function wait_until_ready( $budget = 15 ) {
+		$deadline = self::deadline( $budget );
+		$pending  = self::get_setup_service_urls();
+		$round    = 0;
+
+		while ( $pending && microtime( true ) < $deadline ) {
+			foreach ( $pending as $i => $base_url ) {
+				$response = wp_remote_get(
+					trailingslashit( $base_url ) . 'health',
+					array( 'timeout' => max( 1, min( 5, $deadline - microtime( true ) ) ) )
+				);
+				if ( ! is_wp_error( $response ) && 200 === (int) wp_remote_retrieve_response_code( $response ) ) {
+					unset( $pending[ $i ] );
+				}
+			}
+			if ( ! $pending ) {
+				break;
+			}
+			$round++;
+			$wait = min( 4, $round ) + wp_rand( 0, 400 ) / 1000;
+			if ( microtime( true ) + $wait >= $deadline ) {
+				break;
+			}
+			usleep( (int) ( $wait * 1000000 ) );
+		}
+
+		if ( $pending ) {
+			doozy_log( 'Setup: services not ready after ' . $round . ' checks' );
+		}
+		return empty( $pending );
 	}
 
 	/**
@@ -394,7 +514,7 @@ class Doozy_Order_Protection_API_Client {
 		return self::stores_request( 'api/protection/calculate', 'POST', array(
 			'subtotal' => $subtotal,
 			'currency' => $currency,
-		) );
+		), true );
 	}
 
 	/**

@@ -100,6 +100,14 @@ class Doozy_Order_Protection_Public {
 				array(
 					'ajax_url' => admin_url( 'admin-ajax.php' ),
 					'nonce'    => wp_create_nonce( 'doozy_protection_nonce' ),
+					// Mirror the store's price format so the JS never hardcodes a currency symbol.
+					'currency' => array(
+						'symbol'            => html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ),
+						'format'            => html_entity_decode( get_woocommerce_price_format(), ENT_QUOTES, 'UTF-8' ),
+						'decimals'          => wc_get_price_decimals(),
+						'decimalSeparator'  => wc_get_price_decimal_separator(),
+						'thousandSeparator' => wc_get_price_thousand_separator(),
+					),
 					'i18n'     => array(
 						'protectionDescription' => __( 'Protect your order against loss, theft, or damage during shipping.', 'doozy-order-protection' ),
 						'protectionUnavailable' => __( 'Protection is unavailable for this order.', 'doozy-order-protection' ),

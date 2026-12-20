@@ -137,6 +137,8 @@ class Doozy_Order_Protection_WooCommerce {
 			$available = isset( $data['available'] ) ? (bool) $data['available'] : true;
 			$exceeds_maximum = isset( $data['exceedsMaximum'] ) ? (bool) $data['exceedsMaximum'] : false;
 			$message = $data['message'] ?? '';
+			// enabled:false = switched off or store not active: show no widget and charge no fee.
+			$enabled = isset( $data['enabled'] ) ? (bool) $data['enabled'] : true;
 
 			self::$cached_protection_cost = $cost;
 			self::$cached_subtotal = $subtotal;
@@ -144,6 +146,7 @@ class Doozy_Order_Protection_WooCommerce {
 				'cost'            => $cost,
 				'available'       => $available,
 				'exceedsMaximum'  => $exceeds_maximum,
+				'enabled'         => $enabled,
 				'message'         => $message,
 			);
 			return self::$cached_protection_response;
@@ -302,7 +305,11 @@ class Doozy_Order_Protection_WooCommerce {
 		$fee_amount = $protection_data['cost'] ?? 0;
 		$is_available = $protection_data['available'] ?? true;
 		$exceeds_maximum = $protection_data['exceedsMaximum'] ?? false;
-		
+
+		if ( false === ( $protection_data['enabled'] ?? true ) ) {
+			return '';
+		}
+
 		$fee_name   = $this->get_fee_name();
 		$is_checked = $this->get_protection_state();
 		
@@ -416,10 +423,10 @@ class Doozy_Order_Protection_WooCommerce {
 		ob_start();
 		?>
 		<div id="<?php echo esc_attr( $modal_id ); ?>" class="doozy-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 999999; align-items: center; justify-content: center;">
-			<div style="background: #fff; border-radius: 12px; max-width: 400px; width: 90%; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.2); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased;">
+			<div style="background: #fff; border-radius: 12px; max-width: 400px; width: 90%; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
 				<div style="padding: 15px 24px 10px; border-bottom: 1px solid #e5e7eb;">
 					<div style="display: flex; align-items: center; justify-content: space-between;">
-						<img src="<?php echo esc_url( DOOZY_ORDER_PROTECTION_PLUGIN_URL . 'assets/images/logo-light.svg' ); ?>" alt="" style="height: 40px; width: auto;">
+						<img src="<?php echo esc_url( DOOZY_ORDER_PROTECTION_PLUGIN_URL . 'assets/images/logo.svg' ); ?>" alt="" style="height: 40px; width: auto;">
 						<button type="button" class="doozy-modal-close" data-modal="<?php echo esc_attr( $modal_id ); ?>" style="background: none; border: none; cursor: pointer; padding: 4px; color: #6b7280;">
 							<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
 								<path d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"/>
@@ -436,8 +443,8 @@ class Doozy_Order_Protection_WooCommerce {
 								</svg>
 							</div>
 							<div>
-								<h4 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 600; color: #1f2937; font-family: inherit; letter-spacing: -0.01em;"><?php esc_html_e( 'What\'s Covered', 'doozy-order-protection' ); ?></h4>
-								<p style="margin: 0; font-size: 13px; color: #6b7280; line-height: 1.5; font-family: inherit;"><?php esc_html_e( 'Protection against loss, theft, and damage during shipping.', 'doozy-order-protection' ); ?></p>
+								<h4 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 600; color: #1f2937;"><?php esc_html_e( 'What\'s Covered', 'doozy-order-protection' ); ?></h4>
+								<p style="margin: 0; font-size: 13px; color: #6b7280; line-height: 1.5;"><?php esc_html_e( 'Protection against loss, theft, and damage during shipping.', 'doozy-order-protection' ); ?></p>
 							</div>
 						</div>
 						<div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px;">
@@ -448,8 +455,8 @@ class Doozy_Order_Protection_WooCommerce {
 								</svg>
 							</div>
 							<div>
-								<h4 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 600; color: #1f2937; font-family: inherit; letter-spacing: -0.01em;"><?php esc_html_e( 'Fast Resolution', 'doozy-order-protection' ); ?></h4>
-								<p style="margin: 0; font-size: 13px; color: #6b7280; line-height: 1.5; font-family: inherit;"><?php esc_html_e( 'File a claim easily and get a quick refund or replacement.', 'doozy-order-protection' ); ?></p>
+								<h4 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 600; color: #1f2937;"><?php esc_html_e( 'Fast Resolution', 'doozy-order-protection' ); ?></h4>
+								<p style="margin: 0; font-size: 13px; color: #6b7280; line-height: 1.5;"><?php esc_html_e( 'File a claim easily and get a quick refund or replacement.', 'doozy-order-protection' ); ?></p>
 							</div>
 						</div>
 						<div style="display: flex; align-items: flex-start; gap: 12px;">
@@ -460,17 +467,17 @@ class Doozy_Order_Protection_WooCommerce {
 								</svg>
 							</div>
 							<div>
-								<h4 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 600; color: #1f2937; font-family: inherit; letter-spacing: -0.01em;"><?php esc_html_e( 'Peace of Mind', 'doozy-order-protection' ); ?></h4>
-								<p style="margin: 0; font-size: 13px; color: #6b7280; line-height: 1.5; font-family: inherit;"><?php esc_html_e( 'Shop with confidence knowing your order is protected.', 'doozy-order-protection' ); ?></p>
+								<h4 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 600; color: #1f2937;"><?php esc_html_e( 'Peace of Mind', 'doozy-order-protection' ); ?></h4>
+								<p style="margin: 0; font-size: 13px; color: #6b7280; line-height: 1.5;"><?php esc_html_e( 'Shop with confidence knowing your order is protected.', 'doozy-order-protection' ); ?></p>
 							</div>
 						</div>
 					</div>
-					<p style="margin: 0; padding-top: 16px; font-size: 13px; color: #9ca3af; text-align: center; font-family: inherit;">
-						<?php esc_html_e( 'Learn more at', 'doozy-order-protection' ); ?> <a href="https://doozyorderprotection.com" target="_blank" style="color: #f97316; text-decoration: none;">doozyorderprotection.com</a>
+					<p style="margin: 0; padding-top: 16px; font-size: 13px; color: #9ca3af; text-align: center;">
+						<?php esc_html_e( 'Learn more at', 'doozy-order-protection' ); ?> <a href="https://doozyorderprotection.com" target="_blank" style="color: #15171c; text-decoration: underline;">doozyorderprotection.com</a>
 					</p>
 				</div>
 				<div style="padding: 16px 24px; background: #f9fafb; border-top: 1px solid #e5e7eb; border-radius: 0 0 12px 12px;">
-					<button type="button" class="doozy-modal-close" data-modal="<?php echo esc_attr( $modal_id ); ?>" style="width: 100%; padding: 12px; background: #f97316; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: inherit; letter-spacing: 0.01em;">
+					<button type="button" class="doozy-modal-close" data-modal="<?php echo esc_attr( $modal_id ); ?>" style="width: 100%; padding: 12px; background: #f2c14e; color: #15171c; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;">
 						<?php esc_html_e( 'Got it', 'doozy-order-protection' ); ?>
 					</button>
 				</div>
@@ -525,6 +532,11 @@ class Doozy_Order_Protection_WooCommerce {
 			$protection_data = $this->calculate_protection_cost( $subtotal );
 			$fee_amount = $protection_data['cost'] ?? 0;
 			$is_available = $protection_data['available'] ?? true;
+
+			// Switched off at Doozy (or store not active): never charge.
+			if ( false === ( $protection_data['enabled'] ?? true ) ) {
+				return;
+			}
 			
 			// Don't add fee if protection is unavailable for this order (exceeds maximum)
 			if ( ! $is_available || $fee_amount <= 0 ) {
@@ -605,6 +617,7 @@ class Doozy_Order_Protection_WooCommerce {
 				'cost'           => $protection_data['cost'] ?? 0,
 				'available'      => $protection_data['available'] ?? true,
 				'exceedsMaximum' => $protection_data['exceedsMaximum'] ?? false,
+				'enabled'        => $protection_data['enabled'] ?? true,
 				'message'        => $protection_data['message'] ?? '',
 				'subtotal'       => $subtotal,
 			)
@@ -630,11 +643,13 @@ class Doozy_Order_Protection_WooCommerce {
 			// Get the actual fee amount from order fees
 			$fees = $order->get_fees();
 			$fee_amount = 0;
+			$fee_found  = false;
 			$fee_name = $this->get_fee_name();
 			
 			foreach ( $fees as $fee ) {
 				if ( $fee->get_name() === $fee_name ) {
 					$fee_amount = $fee->get_total();
+					$fee_found  = true;
 					
 					// Add meta to identify this as a Doozy protection fee
 					// This meta is included in WooCommerce webhooks and allows detection
@@ -645,9 +660,14 @@ class Doozy_Order_Protection_WooCommerce {
 				}
 			}
 			
-			$order->update_meta_data( '_doozy_protection_enabled', 'yes' );
-			$order->update_meta_data( '_doozy_protection_cost', $fee_amount );
-			$order->update_meta_data( '_doozy_protection_fee_name', $fee_name );
+			// Protected only if a protection fee was actually charged on this order.
+			if ( $fee_found && (float) $fee_amount > 0 ) {
+				$order->update_meta_data( '_doozy_protection_enabled', 'yes' );
+				$order->update_meta_data( '_doozy_protection_cost', $fee_amount );
+				$order->update_meta_data( '_doozy_protection_fee_name', $fee_name );
+			} else {
+				$order->update_meta_data( '_doozy_protection_enabled', 'no' );
+			}
 		} else {
 			$order->update_meta_data( '_doozy_protection_enabled', 'no' );
 		}

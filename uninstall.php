@@ -14,6 +14,10 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
  * Remove all plugin data from the database.
  */
 
+// Read these first: they are needed for the WooCommerce cleanup below.
+$wc_key_id   = get_option( 'doozy_order_protection_wc_api_key_id' );
+$webhook_id  = get_option( 'doozy_order_protection_webhook_id' );
+
 // Plugin settings.
 delete_option( 'doozy_order_protection_enabled' );
 delete_option( 'doozy_order_protection_fee_name' );
@@ -31,6 +35,7 @@ delete_option( 'doozy_order_protection_wc_api_key_id' );
 
 // Internal state.
 delete_option( 'doozy_order_protection_onboarding_completed' );
+delete_option( 'doozy_order_protection_onboarding_address' );
 delete_option( 'doozy_order_protection_do_activation_redirect' );
 delete_option( 'doozy_order_protection_db_version' );
 delete_option( 'doozy_order_protection_locale_synced' );
@@ -50,9 +55,11 @@ delete_option( 'doozy_order_protection_fee_amount' );
 delete_transient( 'doozy_order_protection_cache' );
 delete_transient( 'doozy_registration_attempt' );
 delete_transient( 'doozy_wc_key_check' );
+delete_transient( 'doozy_order_protection_health' );
+delete_transient( 'doozy_order_protection_config_refreshed' );
+delete_transient( 'doozy_order_protection_api_settings' );
 
 // WooCommerce API key (may still exist if plugin was deleted without deactivating).
-$wc_key_id = get_option( 'doozy_order_protection_wc_api_key_id' );
 if ( $wc_key_id ) {
 	global $wpdb;
 	$wpdb->delete(
@@ -63,7 +70,6 @@ if ( $wc_key_id ) {
 }
 
 // WooCommerce webhook.
-$webhook_id = get_option( 'doozy_order_protection_webhook_id' );
 if ( $webhook_id && function_exists( 'wc_get_webhook' ) ) {
 	$webhook = wc_get_webhook( $webhook_id );
 	if ( $webhook ) {

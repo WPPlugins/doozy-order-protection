@@ -47,6 +47,7 @@ class Doozy_Order_Protection {
 		$this->plugin_name = 'doozy-order-protection';
 
 		$this->load_dependencies();
+		$this->set_locale();
 		$this->define_admin_hooks();
 		$this->define_public_hooks();
 		$this->define_woocommerce_hooks();
@@ -65,6 +66,24 @@ class Doozy_Order_Protection {
 	}
 
 	/**
+	 * Define the locale for this plugin for internationalization.
+	 */
+	private function set_locale() {
+		$this->loader->add_action( 'init', $this, 'load_plugin_textdomain' );
+	}
+
+	/**
+	 * Load the plugin text domain for translation.
+	 */
+	public function load_plugin_textdomain() {
+		load_plugin_textdomain(
+			'doozy-order-protection',
+			false,
+			dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages'
+		);
+	}
+
+	/**
 	 * Register all of the hooks related to the admin area functionality.
 	 */
 	private function define_admin_hooks() {
@@ -78,6 +97,7 @@ class Doozy_Order_Protection {
 		$this->loader->add_action( 'wp_ajax_doozy_regenerate_api_key', $plugin_admin, 'ajax_regenerate_api_key' );
 		$this->loader->add_action( 'wp_ajax_doozy_regenerate_webhook_secret', $plugin_admin, 'ajax_regenerate_webhook_secret' );
 		$this->loader->add_action( 'wp_ajax_doozy_repair_connection', $plugin_admin, 'ajax_repair_connection' );
+		$this->loader->add_action( 'wp_ajax_doozy_warmup', $plugin_admin, 'ajax_warmup' );
 	}
 
 	/**

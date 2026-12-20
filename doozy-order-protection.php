@@ -3,17 +3,18 @@
  * Plugin Name: Doozy Order Protection
  * Plugin URI: https://doozyorderprotection.com
  * Description: Add order protection to your WooCommerce store with a simple checkbox at cart and checkout.
- * Version: 1.0.0
+ * Version: 1.0.2
  * Author: Doozy
+ * Author URI: https://doozyorderprotection.com
  * License: GPL-2.0+
  * License URI: http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain: doozy-order-protection
  * Domain Path: /languages
  * Requires at least: 5.8
- * Tested up to: 6.9
+ * Tested up to: 7.2
  * Requires PHP: 7.4
  * WC requires at least: 5.0
- * WC tested up to: 9.6
+ * WC tested up to: 11.4.1
  *
  * @package Doozy_Order_Protection
  */
@@ -26,7 +27,7 @@ if ( ! defined( 'WPINC' ) ) {
 /**
  * Current plugin version.
  */
-define( 'DOOZY_ORDER_PROTECTION_VERSION', '1.0.0' );
+define( 'DOOZY_ORDER_PROTECTION_VERSION', '1.0.2' );
 define( 'DOOZY_ORDER_PROTECTION_PLUGIN_FILE', __FILE__ );
 define( 'DOOZY_ORDER_PROTECTION_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'DOOZY_ORDER_PROTECTION_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -126,7 +127,14 @@ function doozy_order_protection_activate() {
 	// Clear any rate-limiting transients from previous deactivation
 	delete_transient( 'doozy_registration_attempt' );
 	delete_transient( 'doozy_wc_key_check' );
-
+	
+	// No registration here: the store registers only when the merchant completes the
+	// onboarding wizard (consent). For an already-registered store, schedule a re-sync.
+	// Reactivation: if the store is already registered, re-sync credentials.
+	if ( ! wp_next_scheduled( 'doozy_order_protection_complete_activation_event' ) ) {
+		wp_schedule_single_event( time() + 10, 'doozy_order_protection_complete_activation_event' );
+	}
+	
 	// Set flag for redirect
 	add_option( 'doozy_order_protection_do_activation_redirect', true );
 }
@@ -191,13 +199,21 @@ function doozy_order_protection_activation_redirect() {
 add_action( 'admin_init', 'doozy_order_protection_activation_redirect' );
 
 /**
- * Legacy scheduled event handler (no-op).
- *
- * Kept so that any already-scheduled event from a previous version
- * resolves to a valid callback instead of triggering a PHP warning.
+ * Register store with API (scheduled event)
  */
 function doozy_order_protection_do_registration() {
-	doozy_log( 'Legacy scheduled registration event fired — ignored' );
+	require_once DOOZY_ORDER_PROTECTION_PLUGIN_PATH . 'includes/class-doozy-order-protection-api-client.php';
+	
+	// Only re-register a store whose merchant already completed onboarding (consent given).
+	if ( get_option( 'doozy_order_protection_onboarding_completed', false ) && ! Doozy_Order_Protection_API_Client::is_registered() ) {
+		$result = Doozy_Order_Protection_API_Client::register_store();
+		if ( ! is_wp_error( $result ) && isset( $result['success'] ) && $result['success'] ) {
+			doozy_log( 'Store registered successfully' );
+			doozy_order_protection_complete_activation();
+		} else {
+			doozy_log( 'Scheduled registration failed' );
+		}
+	}
 }
 
 add_action( 'doozy_order_protection_register_store', 'doozy_order_protection_do_registration' );
@@ -274,39 +290,55 @@ function doozy_order_protection_complete_activation() {
 }
 
 /**
- * Legacy scheduled event handler (no-op).
- *
- * @see doozy_order_protection_do_registration()
+ * Scheduled event handler for activation completion.
+ * Used for reactivation when store is already registered.
  */
 function doozy_order_protection_complete_activation_event() {
-	doozy_log( 'Legacy scheduled activation event fired — ignored' );
+	require_once DOOZY_ORDER_PROTECTION_PLUGIN_PATH . 'includes/class-doozy-order-protection-api-client.php';
+	
+	if ( Doozy_Order_Protection_API_Client::is_registered() ) {
+		$wc_key_id         = get_option( 'doozy_order_protection_wc_api_key_id' );
+		$activation_synced = get_option( 'doozy_order_protection_activation_synced', false );
+		if ( ! $wc_key_id || ! $activation_synced ) {
+			doozy_log( 'Running scheduled activation completion' );
+			doozy_order_protection_complete_activation();
+		}
+	}
 }
 
 add_action( 'doozy_order_protection_complete_activation_event', 'doozy_order_protection_complete_activation_event' );
 
 /**
- * Recover inconsistent local state on admin_init.
+ * Keep an already-registered store in sync on admin init.
  *
- * This only manipulates local wp_options — it never makes external requests.
- * If the onboarding flag is set but the store has no API key (e.g. after
- * uninstall + reinstall), the flag is cleared so the user is redirected
- * back to the setup wizard.
+ * Registration itself never happens here: it runs only when the merchant submits
+ * the onboarding wizard, so no store data is sent to Doozy before they agree.
  */
-function doozy_order_protection_admin_recovery_check() {
+function doozy_order_protection_maybe_register() {
 	if ( ! is_admin() ) {
 		return;
 	}
 
 	require_once DOOZY_ORDER_PROTECTION_PLUGIN_PATH . 'includes/class-doozy-order-protection-api-client.php';
 
-	if ( ! Doozy_Order_Protection_API_Client::is_registered()
-		&& get_option( 'doozy_order_protection_onboarding_completed', false ) ) {
-		doozy_log( 'Onboarding marked complete but store not registered — resetting onboarding flag' );
-		delete_option( 'doozy_order_protection_onboarding_completed' );
+	if ( ! Doozy_Order_Protection_API_Client::is_registered() ) {
+		// Onboarding marked complete but the store is not registered: let the merchant redo it.
+		if ( get_option( 'doozy_order_protection_onboarding_completed', false ) ) {
+			doozy_log( 'Onboarding marked complete but store not registered — resetting onboarding flag' );
+			delete_option( 'doozy_order_protection_onboarding_completed' );
+		}
+		return;
+	}
+
+	// Store is registered — ensure WC credentials are fully synced.
+	$wc_key_id         = get_option( 'doozy_order_protection_wc_api_key_id' );
+	$activation_synced = get_option( 'doozy_order_protection_activation_synced', false );
+	if ( ! $wc_key_id || ! $activation_synced ) {
+		doozy_order_protection_complete_activation();
 	}
 }
 
-add_action( 'admin_init', 'doozy_order_protection_admin_recovery_check' );
+add_action( 'admin_init', 'doozy_order_protection_maybe_register' );
 
 /**
  * Register WooCommerce webhook for order updates.
@@ -331,28 +363,23 @@ function doozy_order_protection_register_webhook() {
 
 /**
  * Ensure webhook is registered (run on admin init).
- *
- * Only runs for stores that have completed the full setup (registered,
- * WC credentials synced). This is a recovery mechanism for webhooks
- * that were removed outside of the normal plugin flow.
  */
 function doozy_order_protection_ensure_webhook() {
 	if ( ! is_admin() ) {
 		return;
 	}
-
+	
 	require_once DOOZY_ORDER_PROTECTION_PLUGIN_PATH . 'includes/class-doozy-order-protection-api-client.php';
-
+	
+	// Only check if store is registered
 	if ( ! Doozy_Order_Protection_API_Client::is_registered() ) {
 		return;
 	}
-
-	if ( ! get_option( 'doozy_order_protection_activation_synced', false ) ) {
-		return;
-	}
-
+	
+	// Check if webhook exists
 	$webhook_id = get_option( 'doozy_order_protection_webhook_id' );
 	if ( ! $webhook_id ) {
+		// Register webhook if missing
 		doozy_order_protection_register_webhook();
 	}
 }
